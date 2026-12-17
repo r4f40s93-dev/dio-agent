@@ -57,6 +57,7 @@ Fale naturalmente, com as suas palavras. Nas primeiras vezes, vale usar um dos [
 | [Pesquisa na web](skills/web-search/SKILL.md) | Responde dúvidas atuais (versões, lançamentos, mercado) com fontes citadas | "Qual a versão estável do Node hoje?" |
 | [Revisão de portfólio](skills/portfolio-review/SKILL.md) | Dá feedback sobre o seu portfólio e GitHub antes de buscar vagas | "O que falta no meu GitHub para uma vaga júnior?" |
 | [Caminho AI Builder](skills/ai-builder-path/SKILL.md) | Ajuda você a escolher o próximo passo na Carreira AI Builder | "Qual Formação AI Builder combina comigo?" |
+| [Análise de vulnerabilidades](skills/vulnerability-analysis/SKILL.md) | Revisão defensiva com matriz de risco e validação | "Analise este código local e pergunte o contexto primeiro." |
 
 A pesquisa na web usa a busca do seu harness. Se ele não tiver busca própria, veja [como conectar o You.com](docs/youcom-mcp.md), que tem uma opção gratuita.
 
@@ -140,3 +141,55 @@ Tem uma ideia de skill? Veja [como criar uma skill](skills/README.md) e abra um 
 O DIO Agent foi criado para acompanhar você nos Bootcamps e Formações da DIO. A ideia é simples: aprender na era da IA fica mais fácil quando você tem um mentor disponível a qualquer hora.
 
 Bons estudos, e vem com a gente. 🚀
+
+---
+
+## Especialização em cibersegurança — projeto DIO
+
+Este projeto evolui o DIO Agent original para uma mentoria defensiva em
+análise de vulnerabilidades. A melhoria escolhida foi uma **matriz de risco
+padronizada**, com impacto, probabilidade, severidade, correção e validação.
+Nenhum modelo foi treinado. A base é o
+[repositório oficial](https://github.com/digitalinnovationone/dio-agent)
+e suas skills originais foram preservadas.
+
+| Arquivo | Mudança |
+|---|---|
+| [Skill](skills/vulnerability-analysis/SKILL.md) | Roteiro defensivo |
+| [README da skill](skills/vulnerability-analysis/README.md) | Guia de uso |
+| [Conhecimento](agent/knowledge/security-basics.md) | Fundamentos de segurança |
+| [Persona](agent/persona.md) | Mentoria de cibersegurança |
+| [AGENTS.md](AGENTS.md) | Registro e ativação da skill |
+| [Amostra vulnerável](laboratorio/app_vulneravel.py) | Construção SQL apenas para análise estática, sem execução |
+| [Login corrigido](laboratorio/app.py) | Exemplo em memória e parametrizado |
+| [Análise técnica](docs/analise-laboratorio.md) | Antes e depois, CWE e ATT&CK |
+| [Roteiro Hermes](docs/roteiro-validacao-hermes.md) | Cenários e evidências a coletar |
+| [Resultados](docs/resultados-testes.md) | Testes locais realmente executados |
+
+### Executar no Hermes
+
+Instale o Hermes por sua [documentação oficial](https://hermes-agent.nousresearch.com/docs).
+Abra no VS Code a pasta que contém este AGENTS.md. No terminal dessa raiz,
+rode `hermes` e use os prompts do roteiro de validação.
+
+### Executar o laboratório
+
+Com Python 3.9+ e biblioteca padrão, na raiz:
+
+```bash
+python -B -m laboratorio.app
+python -B -m unittest discover -s tests -v
+```
+
+Não é necessário banco externo, servidor, rede ou credenciais reais.
+A amostra deliberadamente vulnerável não executa SQL. O laboratório não é
+uma implementação de autenticação para produção. Os testes locais não
+substituem validação interativa da skill no Hermes.
+
+### Publicação
+
+Faça um fork do repositório original para sua própria conta, com nome
+`dio-agent-cybersecurity`, e aplique os arquivos deste projeto. Preserve
+a atribuição à DIO e a história do fork. Envie à DIO o link da raiz do
+fork público, após verificar a execução interativa e registrar evidências.
+
